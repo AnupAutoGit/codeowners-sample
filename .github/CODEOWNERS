@@ -1,43 +1,26 @@
-# This file defines who must approve changes to high-impact paths.
-
-# Global fallback (optional - change to your organization's default team)
-* @your-org/developers
-
-# -----------------------------------------------------------------
-# HIGH-IMPACT PATHS (Approval Required)
-# Modifying CI, infra, or deploy paths triggers a mandatory review.
-# -----------------------------------------------------------------
-
-# Shared Bundles & CI Configs
-/shared-bundle/             @your-org/devops-core
-/.github/workflows/         @your-org/devops-core @your-org/security-leads
+# High-Impact Paths (approval required)
+/.github/workflows/         @your-org/devops-core
 /.github/actions/           @your-org/devops-core
-/.gitlab-ci*                @your-org/devops-core
+/.gitlab-ci                 @your-org/devops-core
 /Jenkinsfile                @your-org/devops-core
-/.circleci/                 @your-org/devops-core
-
-# Build & Project Configs
 /Dockerfile                 @your-org/devops-core
-/docker-compose*            @your-org/devops-core
+/docker-compose             @your-org/devops-core
+/.circleci/                 @your-org/devops-core
 /Makefile                   @your-org/devops-core
-/Taskfile*                  @your-org/devops-core
+/Taskfile                   @your-org/devops-core
 /Procfile                   @your-org/devops-core
-/.npmrc                     @your-org/security-leads @your-org/devops-core
-/.pypirc                    @your-org/security-leads @your-org/devops-core
+/.npmrc                     @your-org/devops-core
+/.pypirc                    @your-org/devops-core
 /setup.cfg                  @your-org/devops-core
 /pyproject.toml             @your-org/devops-core
-
-# Infrastructure & Deployment
-/infra/                     @your-org/devops-core @your-org/cloud-architects
+/infra/                     @your-org/devops-core
 /deploy/                    @your-org/devops-core
 /k8s/                       @your-org/devops-core
-/terraform/                 @your-org/devops-core @your-org/cloud-architects
+/terraform/                 @your-org/devops-core
 /helm/                      @your-org/devops-core
 /charts/                    @your-org/devops-core
-
-# Database Migrations
-/migrations/                @your-org/database-admins
-/db/migrations/             @your-org/database-admins
-/database/migrations/       @your-org/database-admins
-/alembic/versions/          @your-org/database-admins
-/prisma/migrations/         @your-org/database-admins
+/migrations/                @your-org/devops-core
+/db/migrations/             @your-org/devops-core
+/database/migrations/       @your-org/devops-core
+/alembic/versions/          @your-org/devops-core
+/prisma/migrations/         @your-org/devops-core
