@@ -1,0 +1,17 @@
+prometheus:
+  prometheusSpec:
+    retention: 30d
+    storageSpec:
+      volumeClaimTemplate:
+        spec:
+          storageClassName: gp3
+          resources:
+            requests:
+              storage: 100Gi
+grafana:
+  adminPassword: changeme-via-existing-secret
+  persistence:
+    enabled: true
+    size: 10Gi
+alertmanager:
+  enabled: true
