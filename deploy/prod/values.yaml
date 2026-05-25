@@ -1,0 +1,16 @@
+environment: production
+replicas: 4
+image:
+  repository: ghcr.io/anup-org/myapp
+  tag: v1.4.2
+resources:
+  requests:
+    cpu: 250m
+    memory: 512Mi
+  limits:
+    cpu: 1000m
+    memory: 1Gi
+ingress:
+  enabled: true
+  host: app.example.com
+  tlsSecret: app-tls
